@@ -259,6 +259,11 @@
       background: var(--primary-dark);
     }
 
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
     /* ③ 모란앵무란? */
     .encyc-stack {
       display: flex;
@@ -345,7 +350,7 @@
       color: var(--text-muted);
     }
 
-    /* ④ 종류 및 색상 (비눈테종 vs 눈테종 5종 + 전체 모프 포스터) */
+    /* ④ 종류 및 색상 */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -398,7 +403,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 270px;
+      min-height: 260px;
       overflow: hidden;
       position: relative;
     }
@@ -470,7 +475,6 @@
       color: var(--primary);
     }
 
-    /* 전체 모프 모아보기 카드 */
     .all-morphs-poster {
       margin-top: 36px;
       background: var(--surface);
@@ -493,7 +497,7 @@
     }
 
     .poster-frame {
-      max-width: 780px;
+      max-width: 720px;
       margin: 0 auto;
       border-radius: 14px;
       overflow: hidden;
@@ -537,7 +541,7 @@
 
     .modal-img {
       width: 100%;
-      max-height: 400px;
+      max-height: 380px;
       background: #f5f1ea;
       display: flex;
       align-items: center;
@@ -547,7 +551,7 @@
 
     .modal-img img {
       width: 100%;
-      max-height: 400px;
+      max-height: 380px;
       object-fit: contain;
     }
 
@@ -580,7 +584,7 @@
       margin-top: 12px;
     }
 
-    /* ⑤ 키우는 법 (아코디언 + 위험 음식 표) */
+    /* ⑤ 키우는 법 */
     .accordion {
       display: flex;
       flex-direction: column;
@@ -698,7 +702,40 @@
       font-weight: 700;
     }
 
-    /* ⑥ 소통 라운지 */
+    /* ⑥ 소통 라운지 & 관리자 컨트롤 */
+    .community-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .admin-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-toggle-btn {
+      background: #f1f2f6;
+      border: 1px solid #dfe4ea;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .admin-toggle-btn.is-admin {
+      background: var(--danger-text);
+      color: #fff;
+      border-color: var(--danger-text);
+    }
+
     .community-layout {
       display: grid;
       grid-template-columns: 340px 1fr;
@@ -756,6 +793,20 @@
       gap: 10px;
     }
 
+    .refresh-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: #f8f5f0;
+    }
+
     .post-list {
       display: flex;
       flex-direction: column;
@@ -777,6 +828,7 @@
       margin-bottom: 10px;
       font-size: 0.86rem;
       color: var(--text-muted);
+      gap: 8px;
     }
 
     .post-author {
@@ -794,6 +846,23 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+    }
+
+    .delete-post-btn {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #ffc9c9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .delete-post-btn:hover {
+      background: var(--danger-text);
+      color: #fff;
     }
 
     .post-content {
@@ -867,6 +936,16 @@
       font-size: 0.85rem;
     }
 
+    .status-banner {
+      background: #eefaf9;
+      color: #2b8a83;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
     footer {
       text-align: center;
       padding: 28px 20px;
@@ -885,7 +964,7 @@
         grid-template-columns: 1fr;
       }
       .species-photo {
-        height: 260px;
+        height: 240px;
       }
       .community-layout {
         grid-template-columns: 1fr;
@@ -1089,7 +1168,6 @@
       <h2 class="section-title">모란앵무 종류 및 색상 도감</h2>
       <p class="section-desc">상단 버튼을 눌러 원하는 종만 골라보거나, 각 종과 하단 모프 표를 클릭해 크게 확인해보세요.</p>
 
-      <!-- 종별 필터 버튼 -->
       <div class="filter-bar">
         <button class="filter-btn active" onclick="filterSpecies('all', this)">전체보기</button>
         <button class="filter-btn" onclick="filterSpecies('peachface', this)">비눈테종: 피치페이스(Agapornis roseicollis)</button>
@@ -1099,18 +1177,17 @@
         <button class="filter-btn" onclick="filterSpecies('blackcheeked', this)">눈테종: 블랙칙러브버드(Agapornis nigrigenis)</button>
       </div>
 
-      <!-- 5개 종 카드 리스트 -->
       <div id="speciesList" class="species-list"></div>
 
-      <!-- 마지막 사진: 전체 모란앵무들의 모프를 모아둔 사진 -->
       <div id="allMorphsSection" class="all-morphs-poster">
         <h3>🎨 전체 모란앵무들의 모프를 모아둔 사진</h3>
         <p>비눈테종과 눈테종에서 발현되는 다채로운 모란앵무 모프(색상 변이)들을 한눈에 비교해 볼 수 있는 일람표입니다. (클릭 시 확대)</p>
         <div class="poster-frame" onclick="openPosterModal()">
-          <img id="allMorphsImg"
-               src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Agapornis_species.jpg/800px-Agapornis_species.jpg"
-               alt="전체 모란앵무들의 모프를 모아둔 사진"
-               onerror="this.onerror=null; this.src='images/all_morphs.png';" />
+          <img id="allMorphsImg" src="images/all_morphs.png" alt="전체 모란앵무들의 모프를 모아둔 사진"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div style="display:none; padding:48px 20px; color:var(--text-muted);">
+            🖼️ <strong>images/all_morphs.png</strong> 파일이 업로드되면 전체 모란앵무 모프 표가 표시됩니다.
+          </div>
         </div>
       </div>
     </section>
@@ -1321,10 +1398,19 @@
       </div>
     </section>
 
-    <!-- ⑥ [소통 라운지] 화면 -->
+    <!-- ⑥ [소통 라운지] 화면 (Google Sheets 연동 + 관리자 삭제) -->
     <section id="community" class="page-section">
-      <h2 class="section-title">💬 집사 소통 라운지</h2>
-      <p class="section-desc">모란앵무 반려인들과 사육 팁을 나누고, 귀여운 반려조 일상을 공유해보세요.</p>
+      <div class="community-header-row">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">💬 집사 소통 라운지</h2>
+          <p class="section-desc" style="margin-bottom:0;">작성된 글과 댓글은 Google Sheets에 영구 저장되어 다른 기기에서도 함께 볼 수 있습니다.</p>
+        </div>
+        <div class="admin-bar">
+          <button id="adminToggleBtn" class="admin-toggle-btn" onclick="toggleAdminMode()">🔐 관리자 모드</button>
+        </div>
+      </div>
+
+      <div id="syncStatus" class="status-banner"></div>
 
       <div class="community-layout">
         <div class="post-form-card">
@@ -1346,7 +1432,7 @@
               <label for="postText">내용</label>
               <textarea id="postText" placeholder="우리 아이 자랑이나 궁금한 점을 자유롭게 적어주세요!" required maxlength="500"></textarea>
             </div>
-            <button type="submit" class="btn-primary" style="width: 100%;">등록하기</button>
+            <button type="submit" id="submitPostBtn" class="btn-primary" style="width: 100%;">등록하기</button>
           </form>
         </div>
 
@@ -1358,6 +1444,7 @@
               <button class="filter-btn" onclick="filterPosts('사육질문', this)">❓ 사육질문</button>
               <button class="filter-btn" onclick="filterPosts('정보공유', this)">💡 정보공유</button>
             </div>
+            <button class="refresh-btn" onclick="loadPostsFromSheet()">🔄 새로고침</button>
           </div>
           <div id="postList" class="post-list"></div>
         </div>
@@ -1379,10 +1466,13 @@
   </div>
 
   <footer>
-    <p>© 2026 러브버드 하우스 | GitHub Pages 정적 웹페이지 프로젝트</p>
+    <p>© 2026 러브버드 하우스 | GitHub Pages & Google Sheets 연동 프로젝트</p>
   </footer>
 
   <script>
+    /* 전달해주신 Google Apps Script 웹 앱 URL 적용 완료 */
+    const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwGWpOCdzVfsf2xwnsvwU1CbmOWJR4KSuN2RnyTYNSO21TY6o8mrpl0aVwZopx7ZGxm/exec";
+
     /* 1. 상단 메뉴 페이지 전환 */
     function navigateTo(sectionId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
@@ -1392,6 +1482,10 @@
         btn.classList.toggle('active', btn.dataset.target === sectionId);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (sectionId === 'community') {
+        loadPostsFromSheet();
+      }
     }
 
     /* 2. 오늘의 앵무 TMI 랜덤 기능 */
@@ -1414,7 +1508,7 @@
       document.getElementById('tmiText').textContent = tmiList[nextIndex];
     }
 
-    /* 3. 모란앵무 5종 데이터 (실제 사진 URL 연결 + 로컬 백업 경로 지원) */
+    /* 3. 모란앵무 5종 데이터 */
     const speciesData = [
       {
         id: 'peachface',
@@ -1422,8 +1516,7 @@
         isEyering: false,
         name: '피치페이스 러브버드',
         sciName: 'Agapornis roseicollis',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Agapornis_roseicollis_-two-8a.jpg/640px-Agapornis_roseicollis_-two-8a.jpg',
-        localImage: 'images/peachface.png',
+        image: 'images/peachface.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e8f5e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#55B870"/><circle cx="72" cy="46" r="23" fill="#FF7675"/><circle cx="64" cy="42" r="4" fill="#222"/><path d="M49 46 Q41 50 50 55 Z" fill="#FFEAA7"/></svg>`,
         paragraphs: [
           "모란앵무 중에 제일 흔하고 그래서 가장 저렴하다. 알비노, 코발트 같은 구하기 힘든 희귀한 개체나 성별검사 완료 개체가 아닌 이상 5만 원 안쪽에서 구할 수 있고, 심지어 차비만 받거나 아예 무료분양 해주거나 앵무새 용품을 몇 개 덤으로 주는 경우도 심심찮게 볼 수 있다. 때문에 국내외를 가리지 않고 앵무새 관련 커뮤니티에 모란앵무를 검색하면 거의 대부분이 피치페이스 러브버드 관련글인 경우가 많다.",
@@ -1438,8 +1531,7 @@
         isEyering: true,
         name: '마스크러브버드',
         sciName: 'Agapornis personatus',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Agapornis_personatus_-pet_on_cage-8a.jpg/640px-Agapornis_personatus_-pet_on_cage-8a.jpg',
-        localImage: 'images/masked.png',
+        image: 'images/masked.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fffde7"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#4CAF50"/><ellipse cx="70" cy="72" rx="24" ry="18" fill="#FDD835"/><circle cx="72" cy="46" r="23" fill="#212121"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "눈테모란앵무 중 가장 많이 키워지는 종이다. 얼굴 전체에 검은 두건을 쓴 듯한 대비와 선명한 흰 눈테, 붉은 부리, 노란 가슴 깃털이 뚜렷한 인상을 준다.",
@@ -1452,8 +1544,7 @@
         isEyering: true,
         name: '피셔러브버드',
         sciName: 'Agapornis fischeri',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Agapornis_fischeri_-two_on_perch-8a.jpg/640px-Agapornis_fischeri_-two_on_perch-8a.jpg',
-        localImage: 'images/fischer.png',
+        image: 'images/fischer.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#fff3e0"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#43A047"/><circle cx="72" cy="46" r="23" fill="#FF7043"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "야생에서는 동아프리카 중부에 국소적으로 자생하며, 주로 탄자니아 북부의 빅토리아호 남쪽과 남동쪽 일대에 분포한다. 가뭄이 심한 해에는 보다 습한 환경을 찾아 르완다와 부룬디 서부 지역으로 이동하기도 한다. 해발 1,100~2,200m의 초원과 드문드문 나무가 자라는 환경에서 작은 무리를 이루어 생활하며, 나무 군락과 초원이 반복되는 서식지를 선호한다.",
@@ -1467,8 +1558,7 @@
         isEyering: true,
         name: '니아사러브버드',
         sciName: 'Agapornis lilianae',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Agapornis_lilianae_-Liwonde_National_Park%2C_Malawi-8.jpg/640px-Agapornis_lilianae_-Liwonde_National_Park%2C_Malawi-8.jpg',
-        localImage: 'images/nyasa.png',
+        image: 'images/nyasa.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#f1f8e9"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#7CB342"/><circle cx="72" cy="46" r="23" fill="#FF8A65"/><circle cx="64" cy="42" r="6" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#EF5350"/></svg>`,
         paragraphs: [
           "야생에서는 말라위, 모잠비크, 탄자니아, 잠비아, 짐바브웨에 분포하고 있다. 야생 개체 수는 2만 마리 미만으로 추정되며, 현재는 주로 말라위의 리원데 국립공원에 서식하고 있고 극소수의 일부 개체군이 국립공원 주변의 숲에 분포하고 있다.",
@@ -1481,8 +1571,7 @@
         isEyering: true,
         name: '블랙칙러브버드',
         sciName: 'Agapornis nigrigenis',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Agapornis_nigrigenis_-captive-8a.jpg/640px-Agapornis_nigrigenis_-captive-8a.jpg',
-        localImage: 'images/blackcheeked.png',
+        image: 'images/blackcheeked.png',
         fallbackSVG: `<svg width="160" height="160" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="#e0f2f1"/><ellipse cx="70" cy="85" rx="28" ry="34" fill="#388E3C"/><circle cx="72" cy="46" r="23" fill="#3E2723"/><circle cx="64" cy="42" r="6.5" fill="#FFF"/><circle cx="64" cy="42" r="3.5" fill="#111"/><path d="M49 46 Q40 50 50 55 Z" fill="#E53935"/></svg>`,
         paragraphs: [
           "잠비아의 낙엽활엽수림을 중심으로 서식하며, 매일 물을 마셔야 하기 때문에 연중 물이 마르지 않는 수원을 반드시 필요로 한다. 건기가 되면 최대 800마리 이상이 모인 대규모 무리를 이루는 모습도 관찰된다. 현재는 잠비아를 주요 서식지로 하며, 그 외에 짐바브웨와 보츠와나, 나미비아에서도 분포하는 것으로 알려져 있다.",
@@ -1490,18 +1579,6 @@
         ]
       }
     ];
-
-    function handleImgError(imgEl, localSrc) {
-      if (!imgEl.dataset.triedLocal) {
-        imgEl.dataset.triedLocal = 'true';
-        imgEl.src = localSrc;
-      } else {
-        imgEl.style.display = 'none';
-        if (imgEl.nextElementSibling) {
-          imgEl.nextElementSibling.style.display = 'flex';
-        }
-      }
-    }
 
     function renderSpecies(filter = 'all') {
       const listEl = document.getElementById('speciesList');
@@ -1514,7 +1591,7 @@
         <article class="species-card" onclick="openSpeciesModal('${item.id}')">
           <div class="species-photo">
             <img src="${item.image}" alt="${item.name} (${item.sciName})"
-                 onerror="handleImgError(this, '${item.localImage}')" />
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; text-align:center;">
               ${item.fallbackSVG}
             </div>
@@ -1546,7 +1623,7 @@
 
       document.getElementById('modalImg').innerHTML = `
         <img src="${item.image}" alt="${item.name}"
-             onerror="handleImgError(this, '${item.localImage}')" />
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div style="display:none; padding:30px; align-items:center; justify-content:center;">${item.fallbackSVG}</div>
       `;
       document.getElementById('modalBadges').innerHTML = `
@@ -1596,38 +1673,82 @@
       });
     }
 
-    /* 5. 소통 라운지 */
-    const defaultPosts = [
-      {
-        id: 101,
-        author: '피치맘',
-        category: '일상/자랑',
-        date: '2026-12-06 14:20',
-        content: '오늘 우리 집 체리 모란앵무가 처음으로 제 손가락 위에 올라와서 부리를 사각사각 갈았어요! 일주일 동안 조 이삭으로 기다린 보람이 있네요 🦜💛',
-        likes: 12,
-        comments: [
-          { author: '마스크집사', text: '축하드려요! 부리 가는 소리는 정말 기분 좋다는 신호죠~' },
-          { author: '피셔러버', text: '핸들링 성공 부럽습니다! 저도 천천히 시도해봐야겠어요.' }
-        ]
-      },
-      {
-        id: 102,
-        author: '초보집사25',
-        category: '사육질문',
-        date: '2026-12-06 16:05',
-        content: '모란앵무가 A4용지를 길게 찢어서 자꾸 허리 깃털에 꽂는데 정상적인 행동인가요? 너무 귀여운데 혹시 스트레스 때문인지 궁금합니다.',
-        likes: 8,
-        comments: [
-          { author: '앵무박사', text: '전혀 걱정 안 하셔도 됩니다! 암컷 모란앵무의 대표적인 둥지 짓기 본능이에요. 잉크 없는 종이나 색종이를 주시면 더 좋아할 거예요.' }
-        ]
-      }
-    ];
-
-    let posts = JSON.parse(localStorage.getItem('lovebird_posts')) || defaultPosts;
+    /* 5. 소통 라운지 (Google Sheets 연동 + 관리자 삭제 기능) */
+    let posts = [];
     let currentPostFilter = 'all';
+    let isAdmin = false;
+    let adminPassword = '';
 
-    function savePosts() {
-      localStorage.setItem('lovebird_posts', JSON.stringify(posts));
+    function showStatus(msg, isError = false) {
+      const banner = document.getElementById('syncStatus');
+      banner.style.display = 'block';
+      banner.style.background = isError ? '#fff2f2' : '#eefaf9';
+      banner.style.color = isError ? '#d63031' : '#2b8a83';
+      banner.textContent = msg;
+    }
+
+    function hideStatus() {
+      document.getElementById('syncStatus').style.display = 'none';
+    }
+
+    function isSheetConfigured() {
+      return GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.startsWith('https://script.google.com/');
+    }
+
+    /* 관리자 모드 켜기/끄기 */
+    function toggleAdminMode() {
+      const btn = document.getElementById('adminToggleBtn');
+      if (isAdmin) {
+        isAdmin = false;
+        adminPassword = '';
+        btn.classList.remove('is-admin');
+        btn.textContent = '🔐 관리자 모드';
+        renderPosts();
+        return;
+      }
+
+      const pw = prompt('관리자 비밀번호를 입력하세요:');
+      if (!pw) return;
+
+      isAdmin = true;
+      adminPassword = pw;
+      btn.classList.add('is-admin');
+      btn.textContent = '🔓 관리자 모드 ON (종료)';
+      renderPosts();
+    }
+
+    /* 구글 시트에서 게시글 불러오기 */
+    async function loadPostsFromSheet() {
+      if (!isSheetConfigured()) {
+        showStatus('⚠️ Google Apps Script 웹 앱 URL이 연결되지 않았습니다.', true);
+        posts = JSON.parse(localStorage.getItem('lovebird_posts_backup')) || [];
+        renderPosts();
+        return;
+      }
+
+      showStatus('⏳ Google Sheets에서 최신 게시글을 불러오는 중입니다...');
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          posts = data.posts;
+          localStorage.setItem('lovebird_posts_backup', JSON.stringify(posts));
+          hideStatus();
+          renderPosts();
+        }
+      } catch (err) {
+        showStatus('⚠️ 데이터를 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.', true);
+      }
+    }
+
+    /* 구글 시트에 API 요청 보내기 */
+    async function postToSheet(payload) {
+      const res = await fetch(GOOGLE_SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
     }
 
     function renderPosts() {
@@ -1637,7 +1758,7 @@
         : posts.filter(p => p.category === currentPostFilter);
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="post-card" style="text-align:center; color:var(--text-muted);">아직 등록된 글이 없습니다. 첫 번째 글을 남겨보세요!</div>`;
+        listEl.innerHTML = `<div class="post-card" style="text-align:center; color:var(--text-muted);">등록된 글이 없습니다. 첫 번째 글을 남겨보세요!</div>`;
         return;
       }
 
@@ -1645,14 +1766,17 @@
         <div class="post-card">
           <div class="post-meta">
             <div class="post-author">
-              <span class="post-cat">${post.category}</span>
+              <span class="post-cat">${escapeHTML(post.category)}</span>
               <span>${escapeHTML(post.author)}</span>
             </div>
-            <span>${post.date}</span>
+            <div>
+              <span>${escapeHTML(post.date)}</span>
+              ${isAdmin ? `<button class="delete-post-btn" onclick="deletePost('${post.id}')">🗑️ 삭제</button>` : ''}
+            </div>
           </div>
           <div class="post-content">${escapeHTML(post.content)}</div>
           <div class="post-actions">
-            <button class="action-btn" onclick="likePost(${post.id})">❤️ 공감 ${post.likes}</button>
+            <button class="action-btn" onclick="likePost('${post.id}')">❤️ 공감 ${post.likes}</button>
             <span style="font-size:0.85rem; color:var(--text-muted); align-self:center;">💬 댓글 ${post.comments.length}개</span>
           </div>
           <div class="comment-section">
@@ -1662,58 +1786,109 @@
               </div>
             `).join('')}
             <div class="comment-input-row">
-              <input type="text" id="comment-input-${post.id}" placeholder="따뜻한 댓글을 남겨보세요..." onkeydown="if(event.key==='Enter') addComment(${post.id})" />
-              <button onclick="addComment(${post.id})">등록</button>
+              <input type="text" id="comment-input-${post.id}" placeholder="따뜻한 댓글을 남겨보세요..." onkeydown="if(event.key==='Enter') addComment('${post.id}')" />
+              <button onclick="addComment('${post.id}')">등록</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function addPost(e) {
+    /* 새 글 등록 */
+    async function addPost(e) {
       e.preventDefault();
+      if (!isSheetConfigured()) return;
+
       const author = document.getElementById('authorName').value.trim();
       const category = document.getElementById('postCategory').value;
       const content = document.getElementById('postText').value.trim();
       if (!author || !content) return;
 
+      const btn = document.getElementById('submitPostBtn');
+      btn.disabled = true;
+      btn.textContent = '저장 중...';
+
       const now = new Date();
       const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-
-      posts.unshift({
-        id: Date.now(),
+      const newPost = {
+        action: 'addPost',
+        id: String(Date.now()),
         author,
         category,
         date: dateStr,
-        content,
-        likes: 0,
-        comments: []
-      });
+        content
+      };
 
-      savePosts();
-      renderPosts();
-      document.getElementById('postText').value = '';
-    }
-
-    function likePost(id) {
-      const target = posts.find(p => p.id === id);
-      if (target) {
-        target.likes += 1;
-        savePosts();
-        renderPosts();
+      try {
+        const result = await postToSheet(newPost);
+        if (result.status === 'ok') {
+          document.getElementById('postText').value = '';
+          await loadPostsFromSheet();
+        }
+      } catch (err) {
+        alert('글 등록 중 오류가 발생했습니다.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '등록하기';
       }
     }
 
-    function addComment(postId) {
+    /* 공감 누르기 */
+    async function likePost(id) {
+      if (!isSheetConfigured()) return;
+      const target = posts.find(p => String(p.id) === String(id));
+      if (target) {
+        target.likes += 1;
+        renderPosts();
+        await postToSheet({ action: 'likePost', id: String(id) });
+      }
+    }
+
+    /* 댓글 달기 */
+    async function addComment(postId) {
+      if (!isSheetConfigured()) return;
       const input = document.getElementById(`comment-input-${postId}`);
       const text = input.value.trim();
       if (!text) return;
 
-      const target = posts.find(p => p.id === postId);
-      if (target) {
-        target.comments.push({ author: '방문자', text });
-        savePosts();
-        renderPosts();
+      input.disabled = true;
+      try {
+        const result = await postToSheet({
+          action: 'addComment',
+          id: String(postId),
+          author: '방문자',
+          text
+        });
+        if (result.status === 'ok') {
+          await loadPostsFromSheet();
+        }
+      } finally {
+        input.disabled = false;
+      }
+    }
+
+    /* 관리자 게시글 삭제 */
+    async function deletePost(id) {
+      if (!isAdmin) return;
+      if (!confirm('정말 이 게시글을 Google Sheets에서 영구 삭제하시겠습니까?')) return;
+
+      showStatus('🗑️ 게시글을 삭제하는 중입니다...');
+      try {
+        const result = await postToSheet({
+          action: 'deletePost',
+          id: String(id),
+          password: adminPassword
+        });
+
+        if (result.status === 'ok') {
+          await loadPostsFromSheet();
+        } else {
+          alert(result.message || '삭제 실패: 관리자 비밀번호를 확인하세요.');
+          hideStatus();
+        }
+      } catch (err) {
+        alert('삭제 처리 중 오류가 발생했습니다.');
+        hideStatus();
       }
     }
 
@@ -1725,14 +1900,14 @@
     }
 
     function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
 
     // 초기 렌더링
     renderSpecies();
-    renderPosts();
+    loadPostsFromSheet();
   </script>
 </body>
 </html>
